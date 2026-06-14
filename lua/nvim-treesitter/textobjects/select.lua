@@ -152,6 +152,14 @@ end
 M.keymaps_per_buf = {}
 
 function M.attach(bufnr, lang)
+  vim.defer_fn(function()
+    M.attach1(bufnr, lang)
+  end, 100)
+end
+function M.attach1(bufnr, lang)
+  if lang == "cpp" then
+    lang = "c"
+  end
   bufnr = bufnr or api.nvim_get_current_buf()
   local config = configs.get_module "textobjects.select"
   lang = lang or parsers.get_buf_lang(bufnr)

@@ -96,8 +96,7 @@ local function move(opts)
         end
       end
     end
-    ts_utils.goto_node(best_match and best_match.node, not best_start, not config.set_jumps)
-    require("config.utils").adjust_view(0, 3)
+    ts_utils.goto_node(best_match and best_match.node, not best_start, not config.set_jumps, opts.mode)
   end
 end
 
@@ -112,11 +111,13 @@ M.goto_next_start = function(query_strings_regex, query_group)
   }
 end
 M.goto_next_end = function(query_strings_regex, query_group)
+  local mode = vim.api.nvim_get_mode().mode
   move_repeatable {
     forward = true,
     start = false,
     query_strings_regex = query_strings_regex,
     query_group = query_group,
+    mode = mode,
   }
 end
 M.goto_previous_start = function(query_strings_regex, query_group)
@@ -134,6 +135,7 @@ M.goto_previous_end = function(query_strings_regex, query_group)
     query_strings_regex = query_strings_regex,
     query_group = query_group,
   }
+  vim.cmd "norm! k^"
 end
 
 M.goto_next = function(query_strings_regex, query_group)

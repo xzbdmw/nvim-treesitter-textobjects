@@ -37,9 +37,6 @@
 ; outer function textobject
 (function_declaration) @function.outer
 
-; outer function literals
-(func_literal
-  (_)?) @function.outer
 
 ; method as outer function textobject
 (method_declaration
